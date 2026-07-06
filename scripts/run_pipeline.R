@@ -10,7 +10,7 @@ cat("      STARTE DIE KOMPLETTE PIPELINE: GENDER BIAS IN DER WIKIPEDIA     \n")
 cat("======================================================================\n\n")
 
 # 1. SCHRITT: Datenerhebung (Skript 1)
-cat("[SCHRITT 1/5] Starte Datenerhebung (01_datenerhebung.R)...\n")
+cat("[SCHRITT 1/4] Starte Datenerhebung (01_datenerhebung.R)...\n")
 start_time <- Sys.time()
 tryCatch({
   source("scripts/01_datenerhebung.R")
@@ -19,7 +19,7 @@ tryCatch({
 
 # 2. SCHRITT: Repräsentations-Analyse (Skript 2)
 cat("----------------------------------------------------------------------\n")
-cat("[SCHRITT 2/5] Starte Top-100-Verteilungs-Analyse (02_top100_verteilung.R)...\n")
+cat("[SCHRITT 2/4] Starte Top-100-Verteilungs-Analyse (02_top100_verteilung.R)...\n")
 start_time <- Sys.time()
 tryCatch({
   source("scripts/02_top100_verteilung.R")
@@ -28,7 +28,7 @@ tryCatch({
 
 # 3. SCHRITT: Popularitäts-Check via Klickzahlen (Skript 3)
 cat("----------------------------------------------------------------------\n")
-cat("[SCHRITT 3/5] Starte Popularitäts-Check (03_durschnitt_popularitaet.R)...\n")
+cat("[SCHRITT 3/4] Starte Popularitäts-Check (03_durschnitt_popularitaet.R)...\n")
 start_time <- Sys.time()
 tryCatch({
   source("scripts/03_durschnitt_popularitaet.R") 
@@ -37,21 +37,12 @@ tryCatch({
 
 # 4. SCHRITT: Rang-Analyse der ersten 5 Frauen (Skript 4)
 cat("----------------------------------------------------------------------\n")
-cat("[SCHRITT 4/5] Starte Rang-Analyse der Frauen (04_rang_analyse_frauen.R)...\n")
+cat("[SCHRITT 4/4] Starte Rang-Analyse der Frauen (04_rang_analyse_frauen.R)...\n")
 start_time <- Sys.time()
 tryCatch({
   source("scripts/04_rang_analyse_frauen.R")
   cat("\n--> SCHRITT 4 ERFOLGREICH! Zeit:", round(Sys.time() - start_time, 2), "Sekunden\n\n")
 }, error = function(e) cat("\n[FEHLER] In Schritt 4 abgebrochen:", e$message, "\n"))
-
-# 5. SCHRITT: Inferenzstatistik & Signifikanz (Skript 5)
-cat("----------------------------------------------------------------------\n")
-cat("[SCHRITT 5/5] Starte t-Test Analyse (05_t-test.R)...\n")
-start_time <- Sys.time()
-tryCatch({
-  source("scripts/05_t-test.R")
-  cat("\n--> SCHRITT 5 ERFOLGREICH! Zeit:", round(Sys.time() - start_time, 2), "Sekunden\n\n")
-}, error = function(e) cat("\n[FEHLER] In Schritt 5 abgebrochen:", e$message, "\n"))
 
 
 # PIPELINE-FINALE
